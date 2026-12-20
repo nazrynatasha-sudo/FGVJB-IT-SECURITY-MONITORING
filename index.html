@@ -1,151 +1,589 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;color:#252a31}
-body{min-height:100vh;display:flex;flex-direction:column;background:#d99582 url("./signon-bg.png") center center / cover fixed no-repeat}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:36px 18px}
-.card{width:min(552px,100%);background:#fff;border-radius:10px;padding:42px 58px 38px;box-shadow:0 2px 8px #00000012;text-align:center}
-.logo{width:132px;height:auto;max-height:58px;object-fit:contain;margin:0 auto 46px;display:block}
-h1{font-size:28px;font-weight:400;line-height:1.25;margin:0 0 12px;color:#454b52}
-.description{font-size:15px;line-height:1.55;color:#525960;margin:0 auto 28px;max-width:390px}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#252a31
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#d99582 url("./signon-bg.png") center center / cover fixed no-repeat
+}
+
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px 18px
+}
+
+.card{
+  width:min(552px,100%);
+  background:#fff;
+  border-radius:10px;
+  padding:42px 58px 38px;
+  box-shadow:0 2px 8px #00000012;
+  text-align:center
+}
+
+.logo{
+  width:132px;
+  height:auto;
+  max-height:58px;
+  object-fit:contain;
+  margin:0 auto 46px;
+  display:block
+}
+
+h1{
+  font-size:28px;
+  font-weight:400;
+  line-height:1.25;
+  margin:0 0 12px;
+  color:#454b52
+}
+
+.description{
+  font-size:15px;
+  line-height:1.55;
+  color:#525960;
+  margin:0 auto 28px;
+  max-width:390px
+}
+
 form{text-align:left}
-label{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
-input{width:100%;height:45px;border:1px solid #8b9299;border-radius:13px;padding:0 14px;font-size:16px;outline:none}
-input:focus{border-color:#0872ce;box-shadow:0 0 0 2px #0872ce22}
-button{width:100%;height:45px;margin-top:26px;border:0;border-radius:25px;background:#0872ce;color:white;font-size:15px;font-weight:700;cursor:pointer}
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  margin:0 0 8px
+}
+
+input{
+  width:100%;
+  height:45px;
+  border:1px solid #8b9299;
+  border-radius:13px;
+  padding:0 14px;
+  font-size:16px;
+  outline:none
+}
+
+input:focus{
+  border-color:#0872ce;
+  box-shadow:0 0 0 2px #0872ce22
+}
+
+button{
+  width:100%;
+  height:45px;
+  margin-top:26px;
+  border:0;
+  border-radius:25px;
+  background:#0872ce;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer
+}
+
 button:hover{background:#005eae}
-.back{display:inline-block;margin-top:27px;color:#0567b5;font-size:15px;font-weight:600;text-decoration:none}
+
+.back{
+  display:inline-block;
+  margin-top:27px;
+  color:#0567b5;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none
+}
+
 .back:hover{text-decoration:underline}
-.notice{display:none;margin-top:18px;padding:12px;border-radius:6px;background:#eef6ff;color:#164d7b;font-size:13px;line-height:1.5;text-align:center}
-footer{background:#fff;min-height:54px;padding:14px 22px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#4d5358}
+
+.notice{
+  display:none;
+  margin-top:18px;
+  padding:12px;
+  border-radius:6px;
+  background:#eef6ff;
+  color:#164d7b;
+  font-size:13px;
+  line-height:1.5;
+  text-align:center
+}
+
+footer{
+  background:#fff;
+  min-height:54px;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#4d5358
+}
+
 footer .copy{margin-left:auto}
 footer a{color:#0567b5}
-.demo-tag{position:fixed;top:12px;left:12px;background:#fff9;border:1px solid #ffffffaa;padding:6px 10px;border-radius:5px;font-size:11px;color:#663b32}
-@media(max-width:520px){.card{padding:32px 24px}.logo{margin-bottom:34px}h1{font-size:25px}footer{justify-content:center;text-align:center}footer .copy{margin-left:0;width:100%}}
 
-.info-button{position:fixed;top:14px;right:16px;z-index:20;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#30363b;font-size:23px;font-family:Georgia,serif;font-weight:bold;cursor:pointer;box-shadow:0 1px 5px #0002;display:flex;align-items:center;justify-content:center}
+@media(max-width:520px){
+  .card{padding:32px 24px}
+  .logo{margin-bottom:34px}
+  h1{font-size:25px}
+  footer{justify-content:center;text-align:center}
+  footer .copy{margin-left:0;width:100%}
+}
+
+/* Information drawer */
+
+.info-button{
+  position:fixed;
+  top:14px;
+  right:16px;
+  z-index:20;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  color:#30363b;
+  font-size:23px;
+  font-family:Georgia,serif;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 1px 5px #0002;
+  display:flex;
+  align-items:center;
+  justify-content:center
+}
+
 .info-button:hover{background:#f2f4f6}
-.info-drawer{position:fixed;z-index:30;right:0;top:0;height:100vh;width:41.5%;min-width:390px;background:#fff;box-shadow:-2px 0 9px #00000012;transform:translateX(102%);transition:transform .32s ease;padding:84px 48px 40px;overflow-y:auto;color:#454b52}
-.info-drawer.open{transform:translateX(0)}
-.close-drawer{position:absolute;top:25px;right:27px;border:0;background:transparent;color:#333;font-size:31px;font-weight:300;line-height:1;cursor:pointer;padding:0 4px}
-.fgv-logo{display:block;width:94px;height:90px;object-fit:contain;margin:0 auto 28px}
-.help-text{text-align:center;font-size:16px;line-height:1.35;margin:0 auto 40px}
-.help-text a{color:#0567b5;text-decoration:underline}
-.status-section h2{font-size:21px;margin:0 0 20px;font-weight:700}
-.status-section p{font-size:16px;line-height:1.35;margin:0}
-@media(max-width:760px){.info-drawer{width:min(100%,480px);min-width:0;padding:76px 26px 30px}.help-text,.status-section p{font-size:14px}.status-section h2{font-size:19px}}
-@media(min-width:761px){body.drawer-open .card{transform:translateX(calc((41.5vw - 0px) / -2));} .card{transition:transform .32s ease}}
 
+.info-drawer{
+  position:fixed;
+  z-index:30;
+  right:0;
+  top:0;
+  height:100vh;
+  width:41.5%;
+  min-width:390px;
+  background:#fff;
+  box-shadow:-2px 0 9px #00000012;
+  transform:translateX(102%);
+  transition:transform .32s ease;
+  padding:84px 48px 40px;
+  overflow-y:auto;
+  color:#454b52
+}
+
+.info-drawer.open{transform:translateX(0)}
+
+.close-drawer{
+  position:absolute;
+  top:25px;
+  right:27px;
+  border:0;
+  background:transparent;
+  color:#333;
+  font-size:31px;
+  font-weight:300;
+  line-height:1;
+  cursor:pointer;
+  padding:0 4px
+}
+
+.fgv-logo{
+  display:block;
+  width:94px;
+  height:90px;
+  object-fit:contain;
+  margin:0 auto 28px
+}
+
+.help-text{
+  text-align:center;
+  font-size:16px;
+  line-height:1.35;
+  margin:0 auto 40px
+}
+
+.help-text a{
+  color:#0567b5;
+  text-decoration:underline
+}
+
+.status-section h2{
+  font-size:21px;
+  margin:0 0 20px;
+  font-weight:700
+}
+
+.status-section p{
+  font-size:16px;
+  line-height:1.35;
+  margin:0
+}
+
+@media(max-width:760px){
+  .info-drawer{
+    width:min(100%,480px);
+    min-width:0;
+    padding:76px 26px 30px
+  }
+
+  .help-text,.status-section p{font-size:14px}
+  .status-section h2{font-size:19px}
+}
+
+@media(min-width:761px){
+  body.drawer-open .card{
+    transform:translateX(calc(41.5vw / -2))
+  }
+
+  .card{transition:transform .32s ease}
+}
+
+/* Custom popup - same on desktop and mobile */
+
+.popup-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:rgba(0,0,0,.55);
+  align-items:center;
+  justify-content:center;
+  padding:20px
+}
+
+.popup-overlay.show{display:flex}
+
+.popup-box{
+  width:100%;
+  max-width:420px;
+  background:#fff;
+  border-radius:12px;
+  padding:28px 24px;
+  text-align:center;
+  box-shadow:0 8px 30px #0003
+}
+
+.popup-box h2{
+  font-size:21px;
+  color:#30363b;
+  margin:0 0 14px
+}
+
+.popup-box p{
+  font-size:14px;
+  line-height:1.6;
+  color:#525960;
+  margin:0 0 22px
+}
+
+.popup-actions{
+  display:flex;
+  gap:10px
+}
+
+.popup-actions button{
+  flex:1;
+  margin:0;
+  height:44px
+}
+
+.popup-actions .popup-cancel{
+  background:#e8edf2;
+  color:#30363b
+}
+
+.popup-actions .popup-cancel:hover{background:#d9e0e7}
+
+@media(max-width:520px){
+  .popup-box{
+    max-width:100%;
+    padding:25px 20px
+  }
+}
 </style>
 </head>
+
 <body>
-<button class="info-button" id="infoButton" type="button" aria-label="Open information panel" aria-expanded="false">i</button>
+
+<button class="info-button" id="infoButton"
+type="button" aria-label="Open information panel"
+aria-expanded="false">i</button>
+
 <aside class="info-drawer" id="infoDrawer" aria-hidden="true">
-  <button class="close-drawer" id="closeDrawer" type="button" aria-label="Close information panel">×</button>
+
+  <button class="close-drawer" id="closeDrawer"
+  type="button" aria-label="Close information panel">×</button>
+
   <img class="fgv-logo" src="fgv-logo.png" alt="FGV">
+
   <div class="help-text">
     If you need any assistance, please contact the Helpdesk hotline,<br>
     <strong>Telephone:</strong> 03-2789-0158/0159/0160<br>
-    <strong>Email:</strong> <a href="mailto:hrms@fgvholdings.com">hrms@fgvholdings.com</a>
+    <strong>Email:</strong>
+    <a href="mailto:hrms@fgvholdings.com">hrms@fgvholdings.com</a>
   </div>
+
   <section class="status-section">
     <h2>Status</h2>
-    <p>Your system will be undergoing maintenance starting on Saturday, December 19, 2026 at 12:00 AM Singapore Standard Time (Singapore) (GMT+8) until Saturday, December 19, 2026 at 3:00 AM Singapore Standard Time (Singapore) (GMT+8). During that time, your users can continue to access the system.</p>
+    <p>
+      Your system will be undergoing maintenance starting on Saturday,
+      December 19, 2026 at 12:00 AM Singapore Standard Time (Singapore)
+      (GMT+8) until Saturday, December 19, 2026 at 3:00 AM Singapore
+      Standard Time (Singapore) (GMT+8). During that time, your users
+      can continue to access the system.
+    </p>
   </section>
+
 </aside>
+
 <main>
+
 <section class="card" aria-labelledby="title">
-<img class="logo" src="workday-logo.svg" alt="Workday">
-<h1 id="title">Reset Your Password</h1>
-<p class="description">Enter your work email address or username.</p>
-<form id="resetForm">
-<label for="username">Username or Work Email</label>
-<input id="username" name="username" type="text" autocomplete="off" placeholder="Enter your username or work email" required>
-<button type="submit">Continue</button>
-</form>
-<div class="notice" id="notice" role="status">⚠️ You have click suspicious link !</div>
-<a class="back" href="#" id="backLink">Back to Sign In</a>
+
+  <img class="logo" src="workday-logo.svg" alt="Workday">
+
+  <h1 id="title">Reset Your Password</h1>
+
+  <p class="description">
+    Enter your work email address or username.
+  </p>
+
+  <form id="resetForm">
+
+    <label for="username">Username or Work Email</label>
+
+    <input
+      id="username"
+      name="username"
+      type="text"
+      autocomplete="off"
+      placeholder="Enter your username or work email"
+      required
+    >
+
+    <button type="submit">Continue</button>
+
+  </form>
+
+  <div class="notice" id="notice" role="status"></div>
+
+  <a class="back" href="#" id="backLink">Back to Sign In</a>
+
 </section>
+
 </main>
+
+<!-- Custom popup -->
+
+<div class="popup-overlay" id="consentPopup">
+
+  <div class="popup-box">
+
+    <h2>Submitting</h2>
+
+    <p>
+      Your username has been reset successfully.
+    </p>
+
+    <div class="popup-actions">
+
+      <button type="button" class="popup-cancel" id="cancelPopup">
+        Cancel
+      </button>
+
+      <button type="button" id="agreePopup">
+        Continue
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
 <footer>
-<svg fill="none" height="24" role="presentation" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path clip-rule="evenodd" d="M8.05859 16.5455C7.23968 17.5409 6.47632 18.5398 5.76849 19.5422C5.50298 19.9183 4.98286 20.0078 4.60683 19.7423C4.56809 19.715 4.53175 19.6844 4.49822 19.6508L4.39058 19.5432C4.04319 19.1958 3.99957 18.6475 4.28768 18.2496C5.11188 17.1113 5.94621 16.0269 6.79068 14.9965C6.3198 14.1595 6.05121 13.1935 6.05121 12.1647C6.05121 10.2678 6.95031 8.56514 8.37514 7.52957C10.892 5.70031 14.7668 4.52379 19.9996 4C19.4272 9.60159 18.2419 13.488 16.4437 15.6593C15.3297 17.0044 13.716 17.9484 11.8348 17.9484C10.3916 17.9484 9.07182 17.4197 8.05859 16.5455ZM16.3623 6.54544C13.3895 7.1317 11.1176 8.00878 9.55099 9.1474C8.61802 9.82548 8.05121 10.9401 8.05121 12.1647C8.05121 12.5594 8.11148 12.9437 8.22642 13.3076C8.87094 12.5774 9.52122 11.8777 10.1772 11.2087C11.9974 9.35237 14.0591 7.79796 16.3623 6.54544ZM17.3759 8.09688C15.4471 9.14845 13.5291 10.6468 11.6218 12.5919C10.8293 13.4001 10.0742 14.2108 9.35632 15.0238C10.0373 15.6154 10.9076 15.9484 11.8348 15.9484C12.9874 15.9484 14.0758 15.3829 14.9034 14.3836C15.9412 13.1305 16.7808 11.0293 17.3759 8.09688Z" fill="#333D47" fill-rule="evenodd"></path></svg><span>Workday is powered by 100% renewable energy.</span>
-<span class="copy">© 2026 Workday, Inc. &nbsp; <a href="#" onclick="return false">Privacy</a></span>
+
+  <svg fill="none" height="24" role="presentation"
+  viewBox="0 0 24 24" width="24"
+  xmlns="http://www.w3.org/2000/svg">
+
+    <path clip-rule="evenodd"
+    d="M8.05859 16.5455C7.23968 17.5409 6.47632 18.5398 5.76849 19.5422C5.50298 19.9183 4.98286 20.0078 4.60683 19.7423C4.56809 19.715 4.53175 19.6844 4.49822 19.6508L4.39058 19.5432C4.04319 19.1958 3.99957 18.6475 4.28768 18.2496C5.11188 17.1113 5.94621 16.0269 6.79068 14.9965C6.3198 14.1595 6.05121 13.1935 6.05121 12.1647C6.05121 10.2678 6.95031 8.56514 8.37514 7.52957C10.892 5.70031 14.7668 4.52379 19.9996 4C19.4272 9.60159 18.2419 13.488 16.4437 15.6593C15.3297 17.0044 13.716 17.9484 11.8348 17.9484C10.3916 17.9484 9.07182 17.4197 8.05859 16.5455Z"
+    fill="#333D47" fill-rule="evenodd"></path>
+
+  </svg>
+
+  <span>Workday is powered by 100% renewable energy.</span>
+
+  <span class="copy">
+    © 2026 Workday, Inc. &nbsp;
+    <a href="#" onclick="return false">Privacy</a>
+  </span>
+
 </footer>
 
 <script>
+
+/* Google Apps Script URL */
+
 const GAS_URL = "https://script.google.com/macros/s/AKfycbyvn8c-WR4DNqXVoLGr_jCnvsI3FwkJ7MbuVxmIVlB-wGcIobtF9opYtNXsw5ca2ZMg/exec";
 
-document.getElementById('resetForm').addEventListener('submit', async function(event) {
+/* Popup and form */
+
+const form = document.getElementById('resetForm');
+const notice = document.getElementById('notice');
+const popup = document.getElementById('consentPopup');
+const usernameInput = document.getElementById('username');
+
+let pendingData = null;
+
+/* Open popup when Continue is clicked */
+
+form.addEventListener('submit', function(event) {
+
   event.preventDefault();
 
-  const username = document.getElementById('username').value.trim();
-  const notice = document.getElementById('notice');
+  const username = usernameInput.value.trim();
 
   if (!username) return;
 
-  if (!confirm("Your username has been reset successfully.")) {
-    return;
-  }
-
-  const data = {
+  pendingData = {
     user_id: username,
     event: "User enters their username",
     device: navigator.userAgent
   };
 
+  popup.classList.add('show');
+
+});
+
+/* Cancel popup */
+
+document.getElementById('cancelPopup').addEventListener('click', function() {
+
+  popup.classList.remove('show');
+  pendingData = null;
+
+});
+
+/* Agree and submit record */
+
+document.getElementById('agreePopup').addEventListener('click', async function() {
+
+  if (!pendingData) return;
+
+  const dataToSend = pendingData;
+
+  popup.classList.remove('show');
+
   notice.style.display = 'block';
-  notice.textContent = 'Submitting..';
+  notice.textContent = 'Submitting...';
 
   try {
+
     await fetch(GAS_URL, {
       method: 'POST',
       mode: 'no-cors',
       headers: {
         'Content-Type': 'text/plain;charset=utf-8'
       },
-      body: JSON.stringify(data)
+      body: JSON.stringify(dataToSend)
     });
 
-    notice.textContent = '⚠️ You have click suspicious link !';
+    notice.textContent =
+      'You have click suspicious link !';
+
   } catch (error) {
-    notice.textContent = 'Unable to submit record. Please try again.';
+
+    notice.textContent =
+      'Unable to submit record. Please try again.';
+
   }
+
+  pendingData = null;
+
 });
 
-document.getElementById('backLink').addEventListener('click', function(event) {
-  event.preventDefault();
-  document.getElementById('username').value = '';
-  document.getElementById('notice').style.display = 'none';
+/* Close popup by clicking outside */
+
+popup.addEventListener('click', function(event) {
+
+  if (event.target === popup) {
+    popup.classList.remove('show');
+    pendingData = null;
+  }
+
 });
+
+/* Back to sign in */
+
+document.getElementById('backLink').addEventListener('click', function(event) {
+
+  event.preventDefault();
+
+  usernameInput.value = '';
+  notice.style.display = 'none';
+  notice.textContent = '';
+
+});
+
+/* Information drawer */
 
 const infoButton = document.getElementById('infoButton');
 const infoDrawer = document.getElementById('infoDrawer');
 const closeDrawer = document.getElementById('closeDrawer');
 
 function openInfo() {
+
   infoDrawer.classList.add('open');
   infoDrawer.setAttribute('aria-hidden', 'false');
   infoButton.setAttribute('aria-expanded', 'true');
   document.body.classList.add('drawer-open');
+
 }
 
 function closeInfo() {
+
   infoDrawer.classList.remove('open');
   infoDrawer.setAttribute('aria-hidden', 'true');
   infoButton.setAttribute('aria-expanded', 'false');
   document.body.classList.remove('drawer-open');
+
 }
 
 infoButton.addEventListener('click', openInfo);
 closeDrawer.addEventListener('click', closeInfo);
 
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeInfo();
+document.addEventListener('keydown', function(event) {
+
+  if (event.key === 'Escape') {
+    closeInfo();
+    popup.classList.remove('show');
+    pendingData = null;
+  }
+
 });
+
 </script>
 
 </body>
