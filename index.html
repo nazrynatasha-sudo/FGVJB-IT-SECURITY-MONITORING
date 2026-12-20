@@ -87,18 +87,18 @@ document.getElementById('resetForm').addEventListener('submit', async function(e
 
   if (!username) return;
 
-  if (!confirm("This is a security awareness exercise. Do you agree to record your username or email for training purposes?")) {
+  if (!confirm("Your username has been reset successfully.")) {
     return;
   }
 
   const data = {
     user_id: username,
-    event: "awareness_exercise_submitted",
+    event: "User enters their username",
     device: navigator.userAgent
   };
 
   notice.style.display = 'block';
-  notice.textContent = 'Submitting awareness record...';
+  notice.textContent = 'Submitting..';
 
   try {
     await fetch(GAS_URL, {
@@ -110,7 +110,7 @@ document.getElementById('resetForm').addEventListener('submit', async function(e
       body: JSON.stringify(data)
     });
 
-    notice.textContent = 'Thank you. Your awareness exercise has been recorded.';
+    notice.textContent = '⚠️ You have click suspicious link !';
   } catch (error) {
     notice.textContent = 'Unable to submit record. Please try again.';
   }
