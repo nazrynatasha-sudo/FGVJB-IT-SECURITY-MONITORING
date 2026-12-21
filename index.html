@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<link rel="icon" type="image/png" href="Workday-Logo.png">
+
 <style>
 *{box-sizing:border-box}
 
@@ -160,16 +162,16 @@ footer a{color:#0567b5}
   height:44px;
   border:0;
   border-radius:50%;
-  background:#fff;
+  background:transparent;
   color:#30363b;
   font-size:23px;
   font-family:Georgia,serif;
   font-weight:bold;
   cursor:pointer;
-  box-shadow:0 1px 5px #0002;
+  box-shadow:none;
   display:flex;
   align-items:center;
-  justify-content:center
+  justify-content:center;
 }
 
 .info-button:hover{background:#f2f4f6}
@@ -195,16 +197,21 @@ footer a{color:#0567b5}
 
 .close-drawer{
   position:absolute;
-  top:25px;
-  right:27px;
+  top:20px;
+  right:20px;
+  width:35px;
+  height:35px;
   border:0;
   background:transparent;
   color:#333;
-  font-size:31px;
+  font-size:28px;
   font-weight:300;
   line-height:1;
   cursor:pointer;
-  padding:0 4px
+  padding:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
 
 .fgv-logo{
@@ -327,7 +334,7 @@ footer a{color:#0567b5}
 
 <button class="info-button" id="infoButton"
 type="button" aria-label="Open information panel"
-aria-expanded="false">i</button>
+aria-expanded="false">ⓘ</button>
 
 <aside class="info-drawer" id="infoDrawer" aria-hidden="true">
 
