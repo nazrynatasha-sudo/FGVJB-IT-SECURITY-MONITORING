@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Workday fgvholdings - Sign in to Workday</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<link rel="icon" type="image/x-icon" href="https://identity.wd102.myworkday.com/favicon.ico"/>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#252a31
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#d99582 url("./signon-bg.png") center center / cover fixed no-repeat
+}
+
+main{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:36px 18px
+}
+
+.card{
+  width:min(552px,100%);
+  background:#fff;
+  border-radius:10px;
+  padding:42px 58px 38px;
+  box-shadow:0 2px 8px #00000012;
+  text-align:center
+}
+
+.logo{
+  width:132px;
+  height:auto;
+  max-height:58px;
+  object-fit:contain;
+  margin:0 auto 46px;
+  display:block
+}
+
+h1{
+  font-size:28px;
+  font-weight:400;
+  line-height:1.25;
+  margin:0 0 12px;
+  color:#454b52
+}
+
+.description{
+  font-size:15px;
+  line-height:1.55;
+  color:#525960;
+  margin:0 auto 28px;
+  max-width:390px
+}
+
+form{text-align:left}
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:600;
+  margin:0 0 8px
+}
+
+input{
+  width:100%;
+  height:45px;
+  border:1px solid #8b9299;
+  border-radius:13px;
+  padding:0 14px;
+  font-size:16px;
+  outline:none
+}
+
+input:focus{
+  border-color:#0872ce;
+  box-shadow:0 0 0 2px #0872ce22
+}
+
+button{
+  width:100%;
+  height:45px;
+  margin-top:26px;
+  border:0;
+  border-radius:25px;
+  background:#0872ce;
+  color:white;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer
+}
+
+button:hover{background:#005eae}
+
+.back{
+  display:inline-block;
+  margin-top:27px;
+  color:#0567b5;
+  font-size:15px;
+  font-weight:600;
+  text-decoration:none
+}
+
+.back:hover{text-decoration:underline}
+
+/* ============= PHISHING NOTICE - VERSI PADAT ============= */
+.phishing-notice {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9998;
+  background: rgba(0,0,0,0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+.phishing-notice.show {display: flex;}
+
+.phishing-box {
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  overflow-y: auto;
+}
+
+.phishing-icon {
+  margin-bottom: 8px;
+}
+
+.phishing-icon svg {
+  width: 50px;
+  height: 45px;
+}
+
+.phishing-message {
+  font-size: 20px;
+  font-weight: bold;
+  color: #d93025;
+  margin-bottom: 6px;
+}
+
+.phishing-subtitle {
+  font-size: 13px;
+  color: #5f6368;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.event-info {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.event-date {
+  font-size: 16px;
+  font-weight: bold;
+  color: #d93025;
+  margin-bottom: 4px;
+}
+
+.event-desc {
+  font-size: 12px;
+  color: #5f6368;
+  line-height: 1.4;
+}
+
+.session-label {
+  display: block;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #202124;
+}
+
+.session-options {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.session-option {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #e8eaed;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.session-option:hover {
+  border-color: #d93025;
+  background: #fef0f0;
+}
+
+.session-option.selected {
+  border-color: #d93025;
+  background: #fef0f0;
+}
+
+.session-radio {
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  accent-color: #d93025;
+}
+
+.session-text {
+  font-size: 13px;
+  color: #202124;
+}
+
+.phishing-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.phishing-actions button {
+  flex: 1;
+  margin: 0;
+  border-radius: 6px;
+  height: 40px;
+  font-size: 14px;
+}
+
+.btn-close {
+  background: #e8eaed;
+  color: #3c4043;
+}
+
+.btn-close:hover {
+  background: #dadce0;
+}
+
+.btn-submit {
+  background: #d93025;
+}
+
+.btn-submit:hover {
+  background: #c12e2a;
+}
+
+.success-msg {
+  display: none;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #e6f4ea;
+  color: #137333;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.success-msg.show {display: block;}
+
+footer{
+  background:#fff;
+  min-height:54px;
+  padding:14px 22px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:12px;
+  color:#4d5358
+}
+
+footer .copy{margin-left:auto}
+footer a{color:#0567b5}
+
+@media(max-width:520px){
+  .card{padding:32px 24px}
+  h1{font-size:25px}
+  footer{justify-content:center;text-align:center}
+  footer .copy{margin-left:0;width:100%}
+  .phishing-box{padding:18px 15px}
+  .phishing-message{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<main>
+<section class="card" aria-labelledby="title">
+  <img class="logo" src="workday-logo.svg" alt="Workday">
+  <h1 id="title">Reset Your Password</h1>
+  <p class="description">Enter your work email address or username.</p>
+
+  <form id="resetForm">
+    <label for="username">Username or Work Email</label>
+    <input
+      id="username"
+      name="username"
+      type="text"
+      autocomplete="off"
+      placeholder="Enter your username or work email"
+      required
+    >
+    <button type="submit">Continue</button>
+  </form>
+  <a class="back" href="#" id="backLink">Back to Sign In</a>
+</section>
+</main>
+
+<!-- ================= POPUP: SUSPICIOUS LINK + SESSION ================= -->
+<div class="phishing-notice" id="phishingNotice">
+  <div class="phishing-box">
+    <div class="phishing-icon">
+      <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 4 L97 86 H3 Z" fill="#ffffff" stroke="#d93025" stroke-width="4"/>
+        <rect x="46" y="22" width="8" height="28" fill="#d93025"/>
+        <rect x="46" y="58" width="8" height="8" fill="#d93025"/>
+      </svg>
+    </div>
+
+    <div class="phishing-message">⚠️ YOU HAVE CLICKED A SUSPICIOUS LINK!</div>
+    <p class="phishing-subtitle">You are invited to join IT FJB Cyber Awareness Training. Please choose your session:</p>
+
+    <div class="event-info">
+      <div class="event-date">📅 30 DEC 2026</div>
+      <div class="event-desc">
+        <strong>Venue:</strong><br>
+        FGVJB/FGT/LBSB/T4: Training Room, Terminal 1<br>
+        FGVB: Online via MS Teams
+      </div>
+    </div>
+
+    <label class="session-label">Select a session:</label>
+    <div class="session-options">
+      <label class="session-option">
+        <input type="radio" name="session" value="S1 - 10:00 am – 11:00 am" class="session-radio">
+        <span class="session-text"><strong>S1</strong> 10:00 – 11:00 am</span>
+      </label>
+      <label class="session-option">
+        <input type="radio" name="session" value="S2 - 11:15 am – 12:15 pm" class="session-radio">
+        <span class="session-text"><strong>S2</strong> 11:15 – 12:15 pm</span>
+      </label>
+      <label class="session-option">
+        <input type="radio" name="session" value="S3 - 2:00 pm – 3:00 pm" class="session-radio">
+        <span class="session-text"><strong>S3</strong> 2:00 – 3:00 pm</span>
+      </label>
+      <label class="session-option">
+        <input type="radio" name="session" value="S4 - 3:15 pm – 4:15 pm" class="session-radio">
+        <span class="session-text"><strong>S4</strong> 3:15 – 4:15 pm</span>
+      </label>
+      <label class="session-option">
+        <input type="radio" name="session" value="S5 - 4:20 pm – 5:20 pm" class="session-radio">
+        <span class="session-text"><strong>S5</strong> 4:20 – 5:20 pm</span>
+      </label>
+    </div>
+
+    <div class="phishing-actions">
+      <button type="button" class="btn-close" id="closeNotice">Close</button>
+      <button type="button" class="btn-submit" id="submitSession">Submit</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">✅ Selection recorded. Thank you!</div>
+  </div>
+</div>
+
+<footer>
+  <svg fill="none" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M8.05859 16.5455C7.23968 17.5409 6.47632 18.5398 5.76849 19.5422C5.50298 19.9183 4.98286 20.0078 4.60683 19.7423C4.56809 19.715 4.53175 19.6844 4.49822 19.6508L4.39058 19.5432C4.04319 19.1958 3.99957 18.6475 4.28768 18.2496C5.11188 17.1113 5.94621 16.0269 6.79068 14.9965C6.3198 14.1595 6.05121 13.1935 6.05121 12.1647C6.05121 10.2678 6.95031 8.56514 8.37514 7.52957C10.892 5.70031 14.7668 4.52379 19.9996 4C19.4272 9.60159 18.2419 13.488 16.4437 15.6593C15.3297 17.0044 13.716 17.9484 11.8348 17.9484C10.3916 17.9484 9.07182 17.4197 8.05859 16.5455Z" fill="#333D47" fill-rule="evenodd"/>
+  </svg>
+  <span>Workday is powered by 100% renewable energy.</span>
+  <span class="copy">© 2026 Workday, Inc. &nbsp; <a href="#" onclick="return false">Privacy</a></span>
+</footer>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyXZiKlgciKV1ecUtVjyCVDKuyASa6QKBM0oynvhcjDqm48eQnlVArmfgq50kMgVyCv/exec";
+
+let pendingUserData = null;
+const form = document.getElementById('resetForm');
+const phishingNotice = document.getElementById('phishingNotice');
+const usernameInput = document.getElementById('username');
+
+// ✅ Tambah fungsi ini yang hilang tadi!
+function tambahStatus(msg) {
+  const status = document.createElement("div");
+  status.style.cssText = "position:fixed;bottom:10px;left:10px;background:#333;color:#fff;padding:8px 12px;border-radius:6px;font-size:12px;z-index:9999;";
+  status.textContent = msg;
+  document.body.appendChild(status);
+  setTimeout(() => status.remove(), 4000);
+}
+
+function hantarData(dataObj) {
+  tambahStatus("📤 Menghantar: " + dataObj.user_id);
+  
+  const formData = new URLSearchParams();
+  formData.append("json", JSON.stringify(dataObj));
+  
+  return fetch(GAS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: formData
+  })
+  .then(() => {
+    tambahStatus("✅ Dihantar ke Sheet!");
+    return true;
+  })
+  .catch(err => {
+    tambahStatus("❌ Ralat: " + err.message);
+    return false;
+  });
+}
+
+form.addEventListener('submit', async function(event) {
+  event.preventDefault();
+  const username = usernameInput.value.trim();
+  if (!username) {
+    tambahStatus("⚠️ Sila isi username dahulu");
+    return;
+  }
+
+  pendingUserData = {
+    timestamp: new Date().toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur' }),
+    user_id: username,
+    session_selected: "-",
+    event: "🔵 User clicked CONTINUE",
+    device: navigator.userAgent
+  };
+
+  await hantarData(pendingUserData);
+  console.log("✅ Continue rekod dihantar!");
+
+  phishingNotice.classList.add('show');
+  document.querySelectorAll('input[name="session"]').forEach(r => r.checked = false);
+  document.getElementById('successMsg').classList.remove('show');
+});
+
+document.querySelectorAll('.session-option input').forEach(radio => {
+  radio.addEventListener('change', function() {
+    document.querySelectorAll('.session-option').forEach(opt => opt.classList.remove('selected'));
+    if (this.checked) this.closest('.session-option').classList.add('selected');
+  });
+});
+
+document.getElementById('closeNotice').addEventListener('click', function() {
+  phishingNotice.classList.remove('show');
+  pendingUserData = null;
+  usernameInput.value = '';
+});
+
+document.getElementById('submitSession').addEventListener('click', async function() {
+  const selectedSession = document.querySelector('input[name="session"]:checked');
+  if (!selectedSession) {
+    alert('Sila pilih satu sesi dahulu.');
+    return;
+  }
+
+  pendingUserData.session_selected = selectedSession.value;
+  pendingUserData.event = "🟢 User selected: " + selectedSession.value;
+
+  document.getElementById('successMsg').classList.add('show');
+  
+  await hantarData(pendingUserData);
+  console.log("✅ Session rekod dihantar!");
+
+  setTimeout(() => {
+    phishingNotice.classList.remove('show');
+    usernameInput.value = '';
+    pendingUserData = null;
+  }, 2000);
+});
+
+document.getElementById('backLink').addEventListener('click', function(e) {
+  e.preventDefault();
+  phishingNotice.classList.remove('show');
+  pendingUserData = null;
+});
+
+
+</script>
+
+</body>
+</html>
