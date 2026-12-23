@@ -116,7 +116,7 @@ button:hover{background:#005eae}
 
 .back:hover{text-decoration:underline}
 
-/* ============= PHISHING NOTICE - VERSI PADAT ============= */
+/* ============= PHISHING NOTICE ============= */
 .phishing-notice {
   display: none;
   position: fixed;
@@ -128,159 +128,98 @@ button:hover{background:#005eae}
   background: rgba(0,0,0,0.55);
   align-items: center;
   justify-content: center;
-  padding: 15px;
-  overflow-y: auto;
+  padding:15px;
 }
 
 .phishing-notice.show {display: flex;}
 
 .phishing-box {
   position: relative;
-  width: 100%;
-  max-width: 440px;
-  max-height: 90vh;
-  background: #fff;
-  border-radius: 12px;
-  padding: 22px 20px;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-  overflow-y: auto;
+  background:#fff;
+  border-radius:16px;
+  padding:30px 24px;
+  max-width:420px;
+  width:100%;
+  text-align:center;
+  box-shadow:0 4px 20px rgba(0,0,0,0.15);
 }
 
+/* ✅ Logo IT di dalam popup — penjuru atas kanan */
+.popup-it-logo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 56px;
+  height: auto;
+}
+
+.popup-it-logo img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
 
 .phishing-icon {
-  margin-bottom: 8px;
+  margin-bottom:16px;
 }
 
 .phishing-icon svg {
-  width: 50px;
-  height: 45px;
+  width:56px;
+  height:50px;
 }
 
 .phishing-message {
-  font-size: 20px;
-  font-weight: bold;
-  color: #d93025;
-  margin-bottom: 6px;
+  font-size:26px;
+  font-weight:bold;
+  color:#d93025;
+  margin-bottom:12px;
 }
 
 .phishing-subtitle {
-  font-size: 13px;
-  color: #5f6368;
-  margin-bottom: 12px;
-  line-height: 1.4;
+  font-size:16px;
+  color:#444;
+  margin-bottom:24px;
+  line-height:1.5;
 }
 
-.event-info {
-  background: #f8f9fa;
-  border-radius: 8px;
-  padding: 10px 14px;
-  margin-bottom: 14px;
-  text-align: left;
+.event-card {
+  background:#f8f9fa;
+  border-radius:10px;
+  padding:18px 20px;
+  margin-bottom:20px;
+  text-align:left;
 }
 
 .event-date {
-  font-size: 16px;
-  font-weight: bold;
-  color: #d93025;
-  margin-bottom: 4px;
+  font-size:20px;
+  font-weight:bold;
+  color:#d93025;
+  margin-bottom:8px;
 }
 
 .event-desc {
-  font-size: 12px;
-  color: #5f6368;
-  line-height: 1.4;
+  font-size:14px;
+  color:#555;
+  line-height:1.6;
 }
 
-.session-label {
-  display: block;
-  text-align: left;
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: #202124;
+.info-note {
+  background:#fef0f0;
+  border-radius:8px;
+  padding:14px 16px;
+  text-align:left;
+  font-size:14px;
+  color:#a83232;
+  line-height:1.5;
+  margin-bottom:10px;
 }
 
-.session-options {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 14px;
+.footer-text {
+  margin-top:24px;
+  font-size:15px;
+  color:#444;
+  font-weight:500;
 }
-
-.session-option {
-  display: flex;
-  align-items: center;
-  padding: 8px 12px;
-  border: 1px solid #e8eaed;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: all 0.2s;
-  text-align: left;
-}
-
-.session-option:hover {
-  border-color: #d93025;
-  background: #fef0f0;
-}
-
-.session-option.selected {
-  border-color: #d93025;
-  background: #fef0f0;
-}
-
-.session-radio {
-  width: 16px;
-  height: 16px;
-  margin-right: 10px;
-  accent-color: #d93025;
-}
-
-.session-text {
-  font-size: 13px;
-  color: #202124;
-}
-
-.phishing-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.phishing-actions button {
-  flex: 1;
-  margin: 0;
-  border-radius: 6px;
-  height: 40px;
-  font-size: 14px;
-}
-
-.btn-close {
-  background: #e8eaed;
-  color: #3c4043;
-}
-
-.btn-close:hover {
-  background: #dadce0;
-}
-
-.btn-submit {
-  background: #d93025;
-}
-
-.btn-submit:hover {
-  background: #c12e2a;
-}
-
-.success-msg {
-  display: none;
-  margin-top: 10px;
-  padding: 8px 12px;
-  background: #e6f4ea;
-  color: #137333;
-  border-radius: 6px;
-  font-size: 13px;
-}
-
-.success-msg.show {display: block;}
 
 footer{
   background:#fff;
@@ -302,41 +241,8 @@ footer a{color:#0567b5}
   h1{font-size:25px}
   footer{justify-content:center;text-align:center}
   footer .copy{margin-left:0;width:100%}
-  .phishing-box{padding:18px 15px}
-  .phishing-message{font-size:18px}
+  .phishing-message{font-size:22px}
 }
-
-.it-top-right {
-  position: fixed;
-  top: 18px;
-  right: 18px;
-  width: 72px;
-  height: auto;
-  z-index: 9999;
-}
-
-.it-top-right img {
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.popup-it-logo {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 56px;
-  height: auto;
-}
-
-.popup-it-logo img {
-  width: 100%;
-  max-width: 32px;
-  height: auto;
-  object-fit: contain;
-}
-
-
 </style>
 </head>
 
@@ -364,11 +270,11 @@ footer a{color:#0567b5}
 </section>
 </main>
 
-<!-- ================= POPUP: SUSPICIOUS LINK + SESSION ================= -->
+<!-- ✅ POPUP DENGAN LOGO IT DI DALAM -->
 <div class="phishing-notice" id="phishingNotice">
   <div class="phishing-box">
 
-    <!-- ✅ Logo IT di sini -->
+    <!-- ✅ Logo IT ada di sini, dalam popup -->
     <div class="popup-it-logo">
       <img src="it-logo.png" alt="IT Logo">
     </div>
@@ -381,11 +287,11 @@ footer a{color:#0567b5}
       </svg>
     </div>
 
-    <div class="phishing-message">⚠️ YOU HAVE CLICKED A SUSPICIOUS LINK!</div>
-    <p class="phishing-subtitle">You are invited to join IT FJB Cyber Awareness Training. Please choose your session:</p>
+    <div class="phishing-message">YOU HAVE CLICKED A SUSPICIOUS LINK!</div>
+    <p class="phishing-subtitle">You are invited to join IT FJB Cyber Awareness Training.</p>
 
-    <div class="event-info">
-      <div class="event-date">📅 30 DEC 2026</div>
+    <div class="event-card">
+      <div class="event-date">6 JAN 2027</div>
       <div class="event-desc">
         <strong>Venue:</strong><br>
         FGVJB/FGT/LBSB/T4: Training Room, Terminal 1<br>
@@ -393,36 +299,11 @@ footer a{color:#0567b5}
       </div>
     </div>
 
-    <label class="session-label">Select a session:</label>
-    <div class="session-options">
-      <label class="session-option">
-        <input type="radio" name="session" value="S1 - 10:00 am – 11:00 am" class="session-radio">
-        <span class="session-text"><strong>S1</strong> 10:00 – 11:00 am</span>
-      </label>
-      <label class="session-option">
-        <input type="radio" name="session" value="S2 - 11:15 am – 12:15 pm" class="session-radio">
-        <span class="session-text"><strong>S2</strong> 11:15 – 12:15 pm</span>
-      </label>
-      <label class="session-option">
-        <input type="radio" name="session" value="S3 - 2:00 pm – 3:00 pm" class="session-radio">
-        <span class="session-text"><strong>S3</strong> 2:00 – 3:00 pm</span>
-      </label>
-      <label class="session-option">
-        <input type="radio" name="session" value="S4 - 3:15 pm – 4:15 pm" class="session-radio">
-        <span class="session-text"><strong>S4</strong> 3:15 – 4:15 pm</span>
-      </label>
-      <label class="session-option">
-        <input type="radio" name="session" value="S5 - 4:20 pm – 5:20 pm" class="session-radio">
-        <span class="session-text"><strong>S5</strong> 4:20 – 5:20 pm</span>
-      </label>
+    <div class="info-note">
+      ⓘ You will be contacted to join the IT awareness session after we receive approval from your manager.
     </div>
 
-    <div class="phishing-actions">
-      <button type="button" class="btn-close" id="closeNotice">Close</button>
-      <button type="button" class="btn-submit" id="submitSession">Submit</button>
-    </div>
-
-    <div class="success-msg" id="successMsg">✅ Selection recorded. Thank you!</div>
+    <div class="footer-text">IT FJB · Think before you click.</div>
   </div>
 </div>
 
@@ -435,110 +316,48 @@ footer a{color:#0567b5}
 </footer>
 
 <script>
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyXZiKlgciKV1ecUtVjyCVDKuyASa6QKBM0oynvhcjDqm48eQnlVArmfgq50kMgVyCv/exec";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwlXPjOXwBf2_2HCdd-mgdb07-4UpCX3yBSyAW3Xf21-SM9A_yS-cIIhoQpTlZO9vdy/exec";
 
-let pendingUserData = null;
 const form = document.getElementById('resetForm');
 const phishingNotice = document.getElementById('phishingNotice');
 const usernameInput = document.getElementById('username');
 
-// ✅ Tambah fungsi ini yang hilang tadi!
-function tambahStatus(msg) {
-  const status = document.createElement("div");
-  status.style.cssText = "position:fixed;bottom:10px;left:10px;background:#333;color:#fff;padding:8px 12px;border-radius:6px;font-size:12px;z-index:9999;";
-  status.textContent = msg;
-  document.body.appendChild(status);
-  setTimeout(() => status.remove(), 4000);
-}
-
 function hantarData(dataObj) {
-  tambahStatus("📤 Menghantar: " + dataObj.user_id);
-  
   const formData = new URLSearchParams();
   formData.append("json", JSON.stringify(dataObj));
   
-  return fetch(GAS_URL, {
+  fetch(GAS_URL, {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
     body: formData
-  })
-  .then(() => {
-    tambahStatus("✅ Dihantar ke Sheet!");
-    return true;
-  })
-  .catch(err => {
-    tambahStatus("❌ Ralat: " + err.message);
-    return false;
+  }).catch(err => {
+    console.log("Ralat hantar:", err);
   });
 }
 
 form.addEventListener('submit', async function(event) {
   event.preventDefault();
   const username = usernameInput.value.trim();
-  if (!username) {
-    tambahStatus("⚠️ Sila isi username dahulu");
-    return;
-  }
+  if (!username) return;
 
-  pendingUserData = {
+  const userData = {
     timestamp: new Date().toLocaleString('en-MY', { timeZone: 'Asia/Kuala_Lumpur' }),
     user_id: username,
     session_selected: "-",
-    event: "🔵 User clicked CONTINUE",
+    event: "🔵 User entered ID/Email and clicked CONTINUE",
     device: navigator.userAgent
   };
 
-  await hantarData(pendingUserData);
-  console.log("✅ Continue rekod dihantar!");
-
+  hantarData(userData);
   phishingNotice.classList.add('show');
-  document.querySelectorAll('input[name="session"]').forEach(r => r.checked = false);
-  document.getElementById('successMsg').classList.remove('show');
-});
-
-document.querySelectorAll('.session-option input').forEach(radio => {
-  radio.addEventListener('change', function() {
-    document.querySelectorAll('.session-option').forEach(opt => opt.classList.remove('selected'));
-    if (this.checked) this.closest('.session-option').classList.add('selected');
-  });
-});
-
-document.getElementById('closeNotice').addEventListener('click', function() {
-  phishingNotice.classList.remove('show');
-  pendingUserData = null;
-  usernameInput.value = '';
-});
-
-document.getElementById('submitSession').addEventListener('click', async function() {
-  const selectedSession = document.querySelector('input[name="session"]:checked');
-  if (!selectedSession) {
-    alert('Sila pilih satu sesi dahulu.');
-    return;
-  }
-
-  pendingUserData.session_selected = selectedSession.value;
-  pendingUserData.event = "🟢 User selected: " + selectedSession.value;
-
-  document.getElementById('successMsg').classList.add('show');
-  
-  await hantarData(pendingUserData);
-  console.log("✅ Session rekod dihantar!");
-
-  setTimeout(() => {
-    phishingNotice.classList.remove('show');
-    usernameInput.value = '';
-    pendingUserData = null;
-  }, 2000);
 });
 
 document.getElementById('backLink').addEventListener('click', function(e) {
   e.preventDefault();
   phishingNotice.classList.remove('show');
-  pendingUserData = null;
+  usernameInput.value = '';
 });
-
-
 </script>
 
 </body>
